@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Video Gazzera Viva</title>
+    <style>
+        /* ==============================================================
+           BLOCCO 1: IMPOSTAZIONI SCHERMO INTERO NERO
+           Elimina tutti i margini e riempie il 100% dello schermo
+           ============================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        /* ==============================================================
+           BLOCCO 2: DIMENSIONI DEL LETTORE VIDEO
+           Adatta il video a tutto schermo senza tagliarlo
+           ============================================================== */
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* ==============================================================
+           BLOCCO 3: PULSANTE ATTIVA AUDIO
+           Compare in alto per sbloccare l'audio con un tocco su smartphone
+           ============================================================== */
+        .unmute-btn {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(211, 47, 47, 0.9);
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+            transition: opacity 0.3s ease;
+        }
+
+        .unmute-btn.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==============================================================
+         BLOCCO 4: TASTO PER ATTIVARE L'AUDIO
+         ============================================================== -->
+    <button class="unmute-btn" id="unmuteBtn" onclick="attivaAudio()">
+        🔊 TOCCA PER ATTIVARE L'AUDIO
+    </button>
+
+    <!-- ==============================================================
+         BLOCCO 5: LETTORE VIDEO AUTOMATICO (SENZA COPERTINA)
+         Carica direttamente il file video all'apertura del link
+         ============================================================== -->
+    <video id="mioVideo" autoplay muted loop playsinline controls controlsList="nodownload">
+        <!-- 👇 ASSICURATI CHE IL FILE SU GITHUB SI CHIAMI 'video.mp4' 👇 -->
+        <source src="videok.mp4" type="video/mp4">
+        Il tuo browser non supporta la riproduzione video.
+    </video>
+
+    <!-- ==============================================================
+         BLOCCO 6: SCRIPT AVVIO E CONTROLLO AUDIO
+         ============================================================== -->
+    <script>
+        var video = document.getElementById('mioVideo');
+        var btn = document.getElementById('unmuteBtn');
+
+        // Tenta l'avvio automatico appena la pagina si apre
+        window.addEventListener('load', function() {
+            video.play().catch(function(err) {
+                console.log("Avvio automatico in attesa di interazione:", err);
+            });
+        });
+
+        // Attiva l'audio e nasconde il pulsante rosso
+        function attivaAudio() {
+            video.muted = false;
+            video.volume = 1.0;
+            video.play();
+            btn.classList.add('hidden');
+        }
+
+        // Nasconde il pulsante anche se l'utente attiva l'audio dai controlli del player
+        video.addEventListener('volumechange', function() {
+            if (!video.muted && video.volume > 0) {
+                btn.classList.add('hidden');
+            }
+        });
+    </script>
+
+</body>
+</html>
